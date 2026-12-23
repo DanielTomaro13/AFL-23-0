@@ -1,7 +1,7 @@
 /**
- * Cross-site strip linking the 0 Series sites, plus a MarketMover cross-promo.
- * The same bar lives at the top of the sister sites so they point at one another.
- * Self-contained inline styles.
+ * Cross-site strip linking the 0 Series sites, a MarketMover cross-promo,
+ * and the builder's personal portfolio. The same bar lives at the top of
+ * the sister sites so they point at one another. Self-contained inline styles.
  */
 import { BASE_PATH } from "@/lib/game/data";
 
@@ -19,6 +19,8 @@ const SITES = [
 const MARKETMOVER_HREF =
   "https://www.marketmover.net?utm_source=afl23-0&utm_medium=sister_bar&utm_campaign=crosspromo";
 
+const PORTFOLIO_HREF = "https://danieltomaro.com";
+
 type SiteKey = (typeof SITES)[number]["key"];
 
 const pill = {
@@ -33,7 +35,7 @@ export default function SisterSites({ active }: { active: SiteKey }) {
   return (
     <div
       role="navigation"
-      aria-label="Sister sites"
+      aria-label="Sister sites and related links"
       style={{
         display: "flex",
         alignItems: "center",
@@ -95,6 +97,15 @@ export default function SisterSites({ active }: { active: SiteKey }) {
           style={{ width: 14, height: 14, borderRadius: 3, display: "block" }}
         />
         MarketMover
+      </a>
+      <span aria-hidden style={{ width: 1, alignSelf: "stretch", margin: "2px 4px", background: "#334155", flex: "0 0 auto" }} />
+      <a
+        href={PORTFOLIO_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ ...pill, color: "#94a3b8", textDecoration: "none" }}
+      >
+        Daniel Tomaro
       </a>
     </div>
   );
